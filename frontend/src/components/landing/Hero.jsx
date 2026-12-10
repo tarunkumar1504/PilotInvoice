@@ -1,10 +1,11 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import Hero_IMG from '../../assets/Hero_IMG.png'
+import { useAuth } from '../../context/AuthContext'
 
 
 const Hero = () => {
-    const isAuthenticated =true
+    const {isAuthenticated} =useAuth()
 
   return (
     <section className='relative  bg-[#fbfbfb] overflow-hidden min-h-screen'>

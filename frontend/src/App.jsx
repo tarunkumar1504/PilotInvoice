@@ -10,10 +10,11 @@ import AllInvoice from './pages/Invoice/AllInvoice'
 import CreateInvoice from './pages/Invoice/CreateInvoice'
 import InvoiceDetails from './pages/Invoice/InvoiceDetails'
 import Profile from './pages/Profiles/Profile'
+import { AuthProvider } from './context/AuthContext'
 
 const App = () => {
   return (
-    <div >
+    <AuthProvider >
       
           <Routes>
             {/* Public Routes */}
@@ -43,7 +44,7 @@ const App = () => {
         }
       }}
       /> 
-    </div>
+    </AuthProvider>
   )
 }
 

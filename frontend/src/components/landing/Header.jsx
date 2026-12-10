@@ -4,15 +4,15 @@ import { Link, useNavigate } from 'react-router-dom'
 import { X, Menu, FileText} from 'lucide-react'
 import ProfileDropdown from '../layout/ProfileDropdown'
 import Button from '../ui/Button'
+import { useAuth } from '../../context/AuthContext'
 
 const Header = () => {
 
     const [isScrolled , setIsScrolled] = useState(true)
     const [isMenuopen , setIsMenuopen] = useState(false)
 
-    const isAuthenticated =true
-    const user = {name:'Shyam', email:'shyam@gmail.com'}
-    const logout = ()=>{}
+    const {isAuthenticated, user, logout} =useAuth()
+    
 
     const [profileDropDownOption , setProfileDropDownOption] = useState(false)
 
