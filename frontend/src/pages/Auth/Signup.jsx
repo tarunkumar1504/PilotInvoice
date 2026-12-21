@@ -15,6 +15,7 @@ import {API_PATHS} from '../../utils/apipath'
 import { useAuth } from '../../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
 import { validateEmail, validatePassword } from '../../utils/helper'
+import axiosInstance from '../../utils/axiosInstances'
 
 const Signup = () => {
 
@@ -158,6 +159,7 @@ const Signup = () => {
               password:true,
               confirmPassword:true
             })
+            return;
           }
 
           setIsLoading(true)
@@ -190,7 +192,7 @@ const Signup = () => {
                       confirmPassword : false
                     })
 
-                    login(user, token)
+                    login(data, token)
                     navigate('/dashboard')
 
                   }

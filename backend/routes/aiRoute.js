@@ -8,4 +8,4 @@ router.post("/parse-text", protect, parseInvoiceFromText)
 router.post("/generate-reminder", protect, generateReminderEmail)
 router.get("/dashboard-summary", protect, getDashboardSummary)
 
-module.export = router
+module.exports = router

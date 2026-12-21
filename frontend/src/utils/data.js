@@ -1,5 +1,10 @@
 
 import { BarChart2, FileText, Mail, Sparkles } from "lucide-react";
+import {
+  LayoutDashboard,
+  Plus,
+  Users,
+} from "lucide-react";
 
 export const FEATURES = [
   {
@@ -92,4 +97,13 @@ export const FAQS = [
     answer:
       "You can update your account information from the Profile or Account Settings section, where available. Make sure to save your changes after editing your details."
   }
+];
+
+
+// Navigation items configuration
+export const NAVIGATION_MENU = [
+  { id: "dashboard", name: "Dashboard", icon: LayoutDashboard },
+  { id: "invoices", name: "Invoices", icon: FileText },
+  { id: "invoices/new", name: "Create Invoice", icon: Plus },
+  { id: "profile", name: "Profile", icon: Users },
 ];

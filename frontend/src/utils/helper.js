@@ -8,7 +8,7 @@ export const  validateEmail = (email) =>{
 
 export const validatePassword = (password) =>{
     if(!password)  return "Password is required"
-    if(password.length()<6 )  return "Password must be atleast 6 characters"
+    if(password.length<6 )  return "Password must be atleast 6 characters"
     return ""
     
 }

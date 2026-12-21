@@ -14,7 +14,7 @@ import {API_PATHS} from '../../utils/apipath'
 import { useAuth } from '../../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
 import { validateEmail, validatePassword } from '../../utils/helper'
-
+import axiosInstance from '../../utils/axiosInstances'
 
 const Login = () => {
 
@@ -69,7 +69,7 @@ const Login = () => {
       if(name==="email"){
         newFieldErrors.email = validateEmail(formData.email)
       }else if(name==="password"){
-        newFieldErrors.password = validatePassword(value)
+        newFieldErrors.password = validatePassword(formData.password)
       }
       setFieldErrors(newFieldErrors)
   }
