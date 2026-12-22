@@ -1,5 +1,5 @@
 const {GoogleGenAI} = require("@google/genai")
-const {Invoice} =require('../model/Invoice')
+const Invoice =require('../model/Invoice')
 
 const ai =  new GoogleGenAI({apiKey: process.env.GEMINI_API_KEY})
 
@@ -88,14 +88,14 @@ const generateReminderEmail =  async (req,res) =>{
 }
 const getDashboardSummary =  async (req,res) =>{
     try{
-        const invoices = await Invoice.findById({user : req.user.id})
+        const invoices = await Invoice.find({user : req.user._id})
 
         if(invoices.length===0){
             return res.status(200).json({insights : ["No invoice data available for generating insights"]})
         }   
         const totalInvoices = invoices.length
-        const paidInvoices = invoice.filter(inv => inv.status === 'Paid')
-        const unpaidInvoices = invoice.filter(inv => inv.status !== 'Paid')
+        const paidInvoices = invoices.filter(inv => inv.status === 'Paid')
+        const unpaidInvoices = invoices.filter(inv => inv.status !== 'Paid')
         const totalRevenue = paidInvoices.reduce((acc,inv)=> acc+inv.total,0)
         const totalOutstanding = unpaidInvoices.reduce((acc,inv)=> acc+inv.total,0)
 

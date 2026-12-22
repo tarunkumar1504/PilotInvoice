@@ -4,6 +4,7 @@ import {API_PATHS} from '../../utils/apipath'
 import { useNavigate } from 'react-router-dom'
 import { FileText, IndianRupee, Loader2, Plus } from 'lucide-react'
 import axiosInstance from '../../utils/axiosInstances'
+import AIInsightsCard from '../../components/AIInsightsCard'
 
 
 const Dashboard = () => {
@@ -89,7 +90,7 @@ const Dashboard = () => {
     )
   }
   return (
-    <div className="space-y-8 pb-96 ">
+    <div className="space-y-8 ">
       <div>
         <h2 className="font-semibold text-xl text-slate-900">Dashboard</h2>
         <p className="text-sm text-slate-600 mt-1 ">A quick overview of your finances.</p>
@@ -122,6 +123,7 @@ const Dashboard = () => {
       </div>
 
       {/* AI Insights Card */}
+      <AIInsightsCard />
 
       {/* Recent Invoices */}
       <div className="bg-white w-full border border-slate-200 rounded-lg shadow-sm shadow-gray-100 overflow-hidden ">
