@@ -101,10 +101,10 @@ const getDashboardSummary =  async (req,res) =>{
 
         const dataSummary = `
         - Total Number of Invoices : ${totalInvoices}
-        - Total Paid Invoices : ${paidInvoices.length}
-        - Total Unpaid/Pending Invoices : ${unpaidInvoices.length}
-        - Total Revenue from Paid Invoices : ${totalRevenue.toFixed(2)}
-        - Total Outstanding Payment from unpaid Invoices : ${totalOutstanding.toFixed(2)}
+        - Total Paid Invoices : ₹${paidInvoices.length}
+        - Total Unpaid/Pending Invoices : ₹${unpaidInvoices.length}
+        - Total Revenue from Paid Invoices : ₹${totalRevenue.toFixed(2)}
+        - Total Outstanding Payment from unpaid Invoices : ₹${totalOutstanding.toFixed(2)}
         - Recent Invoices( last 5 ): ${invoices.slice(0,5).map(inv=> `Invoice #${inv.invoiceNumber} for ${inv.total.toFixed(2)} with status ${inv.status}`).join(',')}
         `
 
